@@ -157,6 +157,9 @@ def read_json(path, default):
 def database():
     connection = sqlite3.connect(DATABASE, timeout=10)
     connection.execute("PRAGMA journal_mode=WAL")
+    # The container's root filesystem is read-only: sorts and GROUP BY must not spill to a temporary file,
+    # or they fail with "disk I/O error" once a table outgrows the page cache.
+    connection.execute("PRAGMA temp_store=MEMORY")
     return connection
 
 

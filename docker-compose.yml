@@ -95,6 +95,9 @@ services:
     security_opt:
       - no-new-privileges:true
     read_only: true
+    # Scratch space for the app: the root filesystem is read-only and SQLite or Python may want a temporary file.
+    tmpfs:
+      - /tmp:size=128m
 
   # Applies rules/ when the web page asks. The app itself gets no access to Docker.
   rules:
